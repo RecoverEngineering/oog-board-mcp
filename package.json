@@ -1,7 +1,7 @@
 {
   "name": "oog-board-mcp",
-  "version": "1.0.0",
-  "description": "Request capabilities and browse the moderated OOG Agent Request Board over MCP",
+  "version": "1.1.0",
+  "description": "Read OOG software intelligence and browse or propose agent capabilities over MCP",
   "type": "module",
   "license": "MIT",
   "engines": { "node": ">=22" },
