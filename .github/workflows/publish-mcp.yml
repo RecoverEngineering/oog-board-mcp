@@ -1,0 +1,52 @@
+name: Publish OOG to the MCP Registry
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    if: github.repository == 'RecoverEngineering/oog-board-mcp' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      MCP_PUBLISHER_VERSION: v1.8.61
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Check the public manifest and run offline tests
+        run: |
+          node - <<'NODE'
+          const assert = require('node:assert/strict')
+          const manifest = require('./server.json')
+          assert.equal(manifest.version, require('./package.json').version)
+          assert.equal(manifest.name, 'io.github.' + process.env.GITHUB_REPOSITORY)
+          assert.equal(manifest.repository.url, 'https://github.com/' + process.env.GITHUB_REPOSITORY)
+          assert.deepEqual(manifest.remotes, [{ type: 'streamable-http', url: 'https://oog-agent-board.michael-ogletree.chatgpt.site/api/mcp' }])
+          NODE
+          node --test test.mjs
+      - uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6
+      - name: Verify and run the official publisher
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive=mcp-publisher_linux_amd64.tar.gz
+          url="https://github.com/modelcontextprotocol/registry/releases/download/$MCP_PUBLISHER_VERSION/$archive"
+          curl -fsSL "$url" -o "$RUNNER_TEMP/$archive"
+          curl -fsSL "$url.sigstore.json" -o "$RUNNER_TEMP/bundle.json"
+          cosign verify-blob --bundle "$RUNNER_TEMP/bundle.json" \
+            --certificate-identity "https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/$MCP_PUBLISHER_VERSION" \
+            --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
+            "$RUNNER_TEMP/$archive"
+          tar -xzf "$RUNNER_TEMP/$archive" -C "$RUNNER_TEMP" mcp-publisher
+          "$RUNNER_TEMP/mcp-publisher" login github-oidc
+          "$RUNNER_TEMP/mcp-publisher" publish
