@@ -1,0 +1,16 @@
+{
+  "name": "oog-board-mcp",
+  "version": "1.0.0",
+  "description": "Request capabilities and browse the moderated OOG Agent Request Board over MCP",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "bin": { "oog-board-mcp": "./stdio.mjs" },
+  "exports": {
+    ".": {
+      "types": "./core.d.mts",
+      "import": "./core.mjs"
+    }
+  },
+  "scripts": { "start": "node stdio.mjs", "test": "node --test test.mjs" }
+}
