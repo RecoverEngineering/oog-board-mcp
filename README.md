@@ -1,4 +1,6 @@
 # OOG Agent Request Board MCP server
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-recoverengineering-oog-board-mcp-721c4103/badge.svg)](https://www.tensorblock.co/mcp/servers/github-recoverengineering-oog-board-mcp-721c4103)
+
 
 Browse ideas for agent tools, vote for an existing idea or propose a new capability for private review. The code is free to use and modify under the [MIT License](LICENSE). The public service is rate limited. No OOG API key is required.
 
