@@ -2,13 +2,13 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.RecoverEngineering/oog-board-mcp",
   "title": "OOG Agent Request Board",
-  "description": "Browse agent tool requests, vote on ideas and submit missing capabilities for moderated review.",
+  "description": "Read software intelligence, browse agent tool requests and propose capabilities for review.",
   "repository": {
     "url": "https://github.com/RecoverEngineering/oog-board-mcp",
     "source": "github"
   },
   "websiteUrl": "https://oog-agent-board.michael-ogletree.chatgpt.site/?mcp=1",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "remotes": [
     {
       "type": "streamable-http",
